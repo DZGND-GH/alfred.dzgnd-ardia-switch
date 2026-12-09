@@ -1,0 +1,18 @@
+# // GITATTRIBUTE / DZGND.studio
+#
+# Shared .gitattributes standard of the DZGND.studio projects.
+#
+# Source: dzgnd-cs/resources/templates/standards/gitattributes, materialized by
+# `dzgnd cs:standards`. In a dzgnd/* package the copy is generated and checked
+# by StandardsConsistencyTest: edit the source, never the copy. In any other
+# DZGND project the copy is the project's own file — adapt it to the project.
+#
+# Each dzgnd/* package is a separate Git repository, and `export-ignore` only
+# applies to the repository holding the file: the copy is required.
+
+/docs                 export-ignore
+/tests                export-ignore
+/build                export-ignore
+.gitignore            export-ignore
+.gitattributes        export-ignore
+.github               export-ignore

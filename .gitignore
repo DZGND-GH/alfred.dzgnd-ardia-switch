@@ -1,0 +1,96 @@
+# // GITIGNORE / DZGND.studio
+#
+# Shared .gitignore standard of the DZGND.studio projects.
+#
+# Source: dzgnd-cs/resources/templates/standards/gitignore, materialized by
+# `dzgnd cs:standards`. In a dzgnd/* package the copy is generated and checked
+# by StandardsConsistencyTest: edit the source, never the copy. In any other
+# DZGND project the copy is the project's own file — keep what applies, remove
+# the rest.
+
+## ------------------------------------------------------------------- MACOS
+
+.AppleDouble
+.DS*Store
+.LSOverride
+.Spotlight-V100
+.Trashes
+._*
+.fseventsd
+Icon?
+__MACOSX/
+
+## ------------------------------------------------------------------- LINUX
+
+*~
+.Trash-*
+.directory
+
+## ----------------------------------------------------------------- WINDOWS
+
+$RECYCLE.BIN/
+Desktop.ini
+Thumbs.db
+ehthumbs.db
+
+## ----------------------------------------------------------- EDITORS / IDE
+
+### JetBrains
+*.iml
+.idea/
+
+### VS Code: track shared settings, ignore the machine-local rest
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+!.vscode/tasks.json
+
+## -------------------------------------------------------------------- LOGS
+
+logs/
+*.log
+[npy]*[-debug,error].log*
+
+## -------------------------------------------------------------- NODE / BUN
+
+**/node_modules/
+**/.npm/
+**/.yarn/
+**/.pnpm-store/
+**/.cache/
+**/.parcel-cache/
+**/.eslintcache
+**/.bun/
+
+## ------------------------------------------------------------------ BUILDS
+
+# /dist/
+/build/
+# /workflow/
+
+### Uncomment when bundles are generated and not committed:
+# **/*.min.css
+# **/*.min.js
+
+## --------------------------------------------------------------------- TMP
+
+**/tmp*/
+*~
+*.swp
+*.swo
+*.old
+
+## ------------------------------------------------------------------- DZGND
+
+.datas/*.sql
+pkg/
+**/.dizzled.*
+
+### DZGND custom code
+**/backup*/*
+**/.datas/*
+**/.kilo/*
+AGENTS.*
+
+!**/dzgnd-*/*
