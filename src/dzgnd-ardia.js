@@ -586,31 +586,6 @@ const ArdiaApp = {
 		return ardiaProfiles;
 	},
 
-	readTabFields: (collection, pinned = false) => [
-		collection.id(),
-		collection.title(),
-		collection.url(),
-		...(pinned ? [collection.ispinned()] : []),
-	],
-
-	// Pinned tabs of a collection, in sidebar order.
-	readPinned(collection) {
-		const [ids, titles, urls, flags] = ArdiaApp.readTabFields(collection, true);
-		const pinned = [];
-		for (let i = 0; i < ids.length; i++) {
-			if (flags[i]) {
-				const tab = {
-					tabId: asString(ids[i]),
-					title: titles[i] || '',
-					url: urls[i] || '',
-					order: pinned.length,
-				};
-				pinned.push(tab);
-			}
-		}
-		return pinned;
-	},
-
 	// Session state retains every pinned copy, including inactive profiles/windows.
 	pinnedTabs: () => ArdiaApp.openTabs().filter((tab) => tab.pinned),
 
