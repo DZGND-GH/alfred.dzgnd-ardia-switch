@@ -1,6 +1,6 @@
 {
 	"name": "dzgnd-ardia-switch",
-	"version": "1.4.0",
+	"version": "1.4.1",
 	"description": "Alfred workflow to search and switch Ardia browser tabs, pinned tabs, bookmarks and profiles",
 	"private": true,
 	"license": "MIT",

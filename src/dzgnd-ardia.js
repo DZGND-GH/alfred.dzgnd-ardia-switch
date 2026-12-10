@@ -14,7 +14,7 @@
 ObjC.import('Foundation');
 ObjC.import('AppKit');
 
-const VERSION = '1.4.0';
+const VERSION = '1.4.1';
 const BROWSER = 'Ardia';
 const BUNDLE_ID = 'com.ardia.browser';
 const DATA_DIR = `${$.NSHomeDirectory().js}/Library/Application Support/${BUNDLE_ID}`;
@@ -150,12 +150,15 @@ const Commands = {
 		return Alfred.filter(entries, query, 'No Ardia bookmark found');
 	},
 
-	// Ardia profiles (the command remains named `spaces` for workflow compatibility)
+	// Ardia profiles (the command remains named `spaces` for workflow compatibility).
+	// Incognito windows have no profile, so they never contribute rows.
 	spaces: (query) =>
 		whenRunning(() => {
-			const windows = ArdiaApp.windows();
+			const windows = ArdiaApp.windows().filter(
+				(win) => !attempt(() => win.incognito(), false),
+			);
 			if (!windows.length) {
-				return [Alfred.message('No Ardia window open')];
+				return [Alfred.message('No Ardia window with a profile is open')];
 			}
 			const labels = ArdiaApp.windowLabels();
 			const active = windows.map((win) => ArdiaApp.activeProfileId(win));
@@ -252,8 +255,11 @@ const Commands = {
 			ArdiaApp.windows().forEach((win, w) => {
 				const windowId = asString(win.id());
 				const name = attempt(() => win.name(), '?');
+				const state = attempt(() => win.incognito(), false)
+					? 'incognito (no profile)'
+					: `current profile "${ArdiaApp.activeProfileName(win)}"`;
 				lines.push(
-					`Window ${w + 1} [${labels.get(windowId) || '?'}]: current profile "${ArdiaApp.activeProfileName(win)}" | "${name}"`,
+					`Window ${w + 1} [${labels.get(windowId) || '?'}]: ${state} | "${name}"`,
 				);
 				lines.push(
 					`  Tabs: ${attempt(
@@ -381,7 +387,10 @@ const ArdiaApp = {
 		}
 
 		const wins = ArdiaApp.app().windows;
-		const ids = wins.id().map(String);
+		const allIds = wins.id().map(String);
+		// Incognito windows have no profile and must not consume a zone number.
+		const incognitoFlags = attempt(() => wins.incognito(), []);
+		const ids = allIds.filter((id, index) => !incognitoFlags[index]);
 		const storedData = ArdiaFiles.readJSON(Cache.path('window-labels'));
 		const stored = (storedData && storedData.labels) || {};
 		const storedIds = (storedData && storedData.windowIds) || Object.keys(stored);
@@ -439,7 +448,8 @@ const ArdiaApp = {
 				})
 			: [];
 
-		const descriptors = ids.map((id, i) => {
+		const descriptors = ids.map((id) => {
+			const i = allIds.indexOf(id);
 			const rect =
 				rectangles[i] ||
 				(geometry &&

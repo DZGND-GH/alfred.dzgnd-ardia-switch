@@ -811,6 +811,7 @@ Search tabs, pinned tabs, bookmarks, and profiles with `tabs`, `pins`, `bms`, an
 
 - &lt;kbd&gt;↩&lt;/kbd&gt; Open or focus the selected item.
 - &lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;⇧&lt;/kbd&gt;&lt;kbd&gt;↩&lt;/kbd&gt; Copy the selected tab or bookmark URL.
+- Incognito windows and their tabs are never listed.
 
 ## Suggested hotkeys
 
@@ -1022,7 +1023,7 @@ The Incognito actions only reopen the URL; they do not copy cookies or live page
     <key>variablesdontexport</key>
     <array></array>
     <key>version</key>
-    <string>1.4.0</string>
+    <string>1.4.1</string>
     <key>webaddress</key>
     <string>https://dzgnd.studio</string>
   </dict>

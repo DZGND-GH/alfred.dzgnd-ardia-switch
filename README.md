@@ -3,7 +3,7 @@
 [![version](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDZGND-GH%2Falfred.dzgnd-ardia-switch%2Fmain%2FVERSION&label=version)](VERSION)
 [![CI](https://github.com/DZGND-GH/alfred.dzgnd-ardia-switch/actions/workflows/ci.yml/badge.svg)](https://github.com/DZGND-GH/alfred.dzgnd-ardia-switch/actions/workflows/ci.yml)
 
-**Version:** 1.4.0
+**Version:** 1.4.1
 
 Alfred workflow to search and switch between the tabs, pinned tabs, bookmarks and profiles of the Ardia browser — without leaving the keyboard.
 
@@ -62,7 +62,7 @@ This workflow needs no script configuration, unless you know what you are doing.
 | `tabs`         | Open tabs across all Ardia windows (sleeping/hidden included)        | Focus the tab (switches profile/window if needed)             | Copy URL                             |
 | `pins`         | Pinned tabs, grouped by window/profile, in sidebar order             | Focus the pinned tab                                          | Copy URL                             |
 | `bms`          | All bookmarks, with their folder path                                | Open the bookmark                                             | Copy URL                             |
-| `spaces`       | Profiles for every open Ardia window; each result targets its window | Focus the profile in that window (creates a window if needed) | —                                    |
+| `spaces`       | Profiles for every open non-incognito Ardia window; each result targets its window | Focus the profile in that window (creates a window if needed) | —                                    |
 | `ardia doctor` | Print a plain-text diagnostic (run in Terminal)                      | —                                                             | —                                    |
 | `ardia flush`  | Clear the `tabs` / `pins` / `window-labels` caches                   | —                                                             | —                                    |
 
@@ -72,6 +72,8 @@ Notes:
 - If Ardia is not running, `tabs`, `pins` and `spaces` show a first row offering to launch it. `bms` reads bookmarks from disk and works without Ardia running.
 - A leading `○` (hollow circle) before a tab title marks the tab as sleeping/inactive (source: `tab.sleeping ? '○ ' : ''`).
 - `spaces` keeps its historical name for workflow compatibility; it switches **Ardia profiles**, not macOS Spaces.
+- Incognito windows and their tabs are never listed: `tabs`, `pins` and `spaces` cover profile windows only.
+- `bms` opens a bookmark through Ardia (`open -a`), so Ardia decides the destination — the front window, or its compact window (e.g. “Little Ardia”), depending on its settings.
 - <kbd>⌘</kbd><kbd>⌥</kbd><kbd>N</kbd> opens the active tab URL in a new Incognito window and leaves the original open. <kbd>⌘</kbd><kbd>⌥</kbd><kbd>⌃</kbd><kbd>N</kbd> opens the URL in Incognito and closes the original tab after the new window is created. Both are no-ops when the active window is already Incognito; only HTTP, HTTPS, and file URLs are supported. The page's live state, cookies, and unsent form data are not copied.
 - Tabs, pins and window labels are cached for 10 seconds in Alfred's cache folder (or a temp folder outside Alfred). Use `ardia flush` to clear.
 - `ardia doctor` reports: Ardia running state, per-window active profile, on-screen window order (needs Accessibility), pinned tabs, and the bookmark count.
