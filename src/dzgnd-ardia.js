@@ -51,9 +51,11 @@ const toObject = (pairs) =>
 	}, {});
 
 function run([command = '', input = '']) {
+	let actionType = '';
 	try {
 		if (command === 'run') {
 			const action = JSON.parse(input);
+			actionType = action && action.type;
 			if (!action || !has(Actions, action.type)) {
 				throw new Error(`Unknown action: "${action && action.type}"`);
 			}
@@ -71,8 +73,11 @@ function run([command = '', input = '']) {
 		}
 		throw new Error(`Unknown command: "${command}"`);
 	} catch (e) {
-		// Always return JSON, otherwise Alfred hangs on "Loading…"
 		ArdiaApp.trace(`error: ${e}`);
+		if (actionType === 'privateCopy' || actionType === 'privateMove') {
+			Alfred.notify('Ardia Switch', 'The Incognito action failed. Check Ardia and Alfred’s debugger.');
+			return '';
+		}
 		return Alfred.output([Alfred.message('Ardia workflow error', asString(e))]);
 	}
 }
@@ -318,6 +323,10 @@ const Actions = {
 	},
 
 	url: ({ url }) => ArdiaApp.openUrl(url),
+
+	privateCopy: () => ArdiaApp.openInIncognito(false),
+
+	privateMove: () => ArdiaApp.openInIncognito(true),
 
 	space: ({ windowId, profileId, name }) =>
 		ArdiaApp.focusProfile(profileId, name, windowId),
@@ -671,6 +680,39 @@ end tell`);
 		shell.doShellScript(`osascript -e ${Text.shellQuote(source)}`);
 	},
 
+	openInIncognito(move) {
+		if (!ArdiaApp.isRunning()) {
+			throw new Error('Ardia is not running');
+		}
+		const win = ArdiaApp.windows()[0];
+		if (!win) {
+			throw new Error('No Ardia window is open');
+		}
+		if (attempt(() => win.incognito(), false)) {
+			return;
+		}
+		const tabId = move ? asString(attempt(() => win.activeTab().id(), '')) : '';
+		const windowId = asString(attempt(() => win.id(), ''));
+		const url = asString(attempt(() => win.url(), ''));
+		if (!windowId || !url || (move && !tabId)) {
+			throw new Error('The active Ardia tab has no URL or identifier');
+		}
+		if (!/^(?:https?|file):/i.test(url)) {
+			throw new Error('Only HTTP, HTTPS, and file URLs can be opened in Incognito');
+		}
+		const closeSource = move
+			? `\n\tclose (tab id ${Text.appleScriptQuote(tabId)} of window id ${Text.appleScriptQuote(windowId)})`
+			: '';
+		ArdiaApp.runAppleScript(`tell application id "${BUNDLE_ID}"
+	set sourceWindow to window id ${Text.appleScriptQuote(windowId)}
+	if (incognito of sourceWindow) is false then
+		set privateWindow to make new window with properties {URL:${Text.appleScriptQuote(url)}, incognito:true}
+		activate${closeSource}
+	end if
+end tell`);
+		ArdiaApp.trace(`${move ? 'moved' : 'copied'} active tab to an Incognito window`);
+	},
+
 	// `open -a Ardia` opens the URL in Ardia's front window, so the front window is raised first.
 	openUrl(url) {
 		// URL actions originate in Alfred JSON, so only browser-safe schemes reach `open`.
@@ -980,6 +1022,13 @@ const Alfred = {
 	output: (items) => JSON.stringify({ items }),
 
 	message: (title, subtitle = '') => ({ title, subtitle, valid: false }),
+
+	notify: (title, message) =>
+		attempt(() => {
+			const application = Application.currentApplication();
+			application.includeStandardAdditions = true;
+			application.displayNotification(message, { withTitle: title });
+		}, null),
 
 	notRunning: () => ({
 		title: `${BROWSER} is not running`,
