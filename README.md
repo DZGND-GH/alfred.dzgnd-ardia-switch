@@ -3,7 +3,7 @@
 [![version](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDZGND-GH%2Falfred.dzgnd-ardia-switch%2Fmain%2FVERSION&label=version)](VERSION)
 [![CI](https://github.com/DZGND-GH/alfred.dzgnd-ardia-switch/actions/workflows/ci.yml/badge.svg)](https://github.com/DZGND-GH/alfred.dzgnd-ardia-switch/actions/workflows/ci.yml)
 
-**Version:** 1.3.0
+**Version:** 1.4.0
 
 Alfred workflow to search and switch between the tabs, pinned tabs, bookmarks and profiles of the Ardia browser — without leaving the keyboard.
 
@@ -147,9 +147,9 @@ Release process:
 
 ```bash
 # After the release commit is on main and CI passes:
-git tag v1.3.1
-git push origin main --tags
-# 2. The release workflow builds and attaches the .alfredworkflow to the GitHub Release
+git tag v1.4.0
+git push gh-plugin v1.4.0
+# GitHub Actions creates the release and attaches the .alfredworkflow
 ```
 
 Note: the release is tag-driven, not semantic-release-driven — no conventional-commit requirement, no automatic version bump. The tag is the source of truth for the release; the consistency check in the workflow guards against drift.
