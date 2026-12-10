@@ -50,6 +50,23 @@ const toObject = (pairs) =>
 		return result;
 	}, {});
 
+// Shared bookmark row shape for both Ardia and Chromium trees.
+const bookmarkRow = (node, path) => ({
+	title: node.title || node.name || Text.bareUrl(node.url),
+	url: node.url,
+	path: path.filter(Boolean),
+});
+
+let shellInstance = null;
+// `osascript`, `open` and notifications share one Standard Additions shell per run.
+const standardShell = () => {
+	if (!shellInstance) {
+		shellInstance = Application.currentApplication();
+		shellInstance.includeStandardAdditions = true;
+	}
+	return shellInstance;
+};
+
 function run([command = '', input = '']) {
 	let actionType = '';
 	try {
@@ -161,11 +178,12 @@ const Commands = {
 				return [Alfred.message('No Ardia window with a profile is open')];
 			}
 			const labels = ArdiaApp.windowLabels();
+			const profiles = ArdiaApp.profiles();
 			const active = windows.map((win) => ArdiaApp.activeProfileId(win));
 			const entries = flatMap(windows, (win, index) => {
 				const windowId = asString(win.id());
 				const windowLabel = labels.get(windowId) || 'A';
-				return ArdiaApp.profiles().map(({ id, name }) => ({
+				return profiles.map(({ id, name }) => ({
 					item: {
 						title: name,
 						subtitle:
@@ -269,10 +287,11 @@ const Commands = {
 				);
 			});
 			const screen = ArdiaApp.screenOrder();
-			const pinned = ArdiaApp.pinnedTabs();
-			const tiles = ArdiaApp.openTabs().filter((tab) => tab.pinAs === 'tile');
+			const tabs = ArdiaApp.openTabs();
+			const pinned = tabs.filter((tab) => tab.pinned);
+			const tiles = tabs.filter((tab) => tab.pinAs === 'tile');
 			lines.push(
-				`Distinct tabs: ${ArdiaApp.openTabs().length}`,
+				`Distinct tabs: ${tabs.length}`,
 				`Profiles: ${ArdiaApp.profiles().length}`,
 				`On-screen order (macOS): ${screen ? screen.map((name, i) => `${i + 1}. "${name}"`).join('  ') : 'unreadable without Accessibility access → using Ardia order'}`,
 				`Pinned tabs (sidebar): ${pinned.length}`,
@@ -294,41 +313,32 @@ const Commands = {
 // Shared action: every Alfred row passes a { type, … } object
 // ---------------------------------------------------------------------------
 
+// The row carries the complete target, avoiding another state scan on Enter.
+const focusTabAction = ({ tabId, url, windowId, profileId, sleeping, hidden }) => {
+	if (!ArdiaApp.isRunning()) {
+		throw new Error('Ardia is not running');
+	}
+	if (!tabId || !windowId) {
+		throw new Error('Invalid tab action');
+	}
+	ArdiaApp.focus({
+		win: ArdiaApp.app().windows.byId(windowId),
+		tabId,
+		url,
+		profileId,
+		sleeping,
+		hidden,
+	});
+};
+
 const Actions = {
 	launch: () => ArdiaApp.app().activate(),
 
-	// The row carries the complete target, avoiding another state scan on Enter.
-	tab: ({ tabId, url, windowId, profileId, sleeping, hidden }) => {
-		if (!ArdiaApp.isRunning()) {
-			throw new Error('Ardia is not running');
-		}
-		if (!tabId || !windowId) {
-			throw new Error('Invalid tab action');
-		}
-		ArdiaApp.focus({
-			win: ArdiaApp.app().windows.byId(windowId),
-			tabId,
-			profileId,
-			sleeping,
-			hidden,
-			url,
-		});
-	},
+	tab: focusTabAction,
 
-	// Pinned tab: focus its exact Ardia tab, or open the URL if it closed meanwhile.
-	pin: ({ tabId, url, windowId, profileId, sleeping, hidden }) => {
-		if (!ArdiaApp.isRunning()) {
-			throw new Error('Ardia is not running');
-		}
-		ArdiaApp.focus({
-			win: ArdiaApp.app().windows.byId(windowId),
-			tabId,
-			url,
-			profileId,
-			sleeping,
-			hidden,
-		});
-	},
+	// Pinned and regular tabs share the same payload; `focus` falls back to the URL
+	// for sleeping or hidden tabs.
+	pin: focusTabAction,
 
 	url: ({ url }) => ArdiaApp.openUrl(url),
 
@@ -345,6 +355,7 @@ const Actions = {
 // ---------------------------------------------------------------------------
 
 let orderedWindows = null; // Memoized for the run: one System Events round trip
+let openTabData = null; // One merged session/live snapshot per run
 let ardiaApplication = null;
 let ardiaProfiles = null;
 let windowLabels = null;
@@ -388,6 +399,7 @@ const ArdiaApp = {
 			return windowLabels;
 		}
 
+		// `app().windows` (property) exposes collection methods such as `id()`.
 		const wins = ArdiaApp.app().windows;
 		const allIds = wins.id().map(String);
 		// Incognito windows have no profile and must not consume a zone number.
@@ -592,6 +604,9 @@ const ArdiaApp = {
 	// session.json includes tabs hidden behind inactive profiles and sleeping tabs without
 	// additional Apple Events, while Ardia's window tabs expose only the displayed profile.
 	openTabs() {
+		if (openTabData) {
+			return openTabData;
+		}
 		const labels = ArdiaApp.windowLabels();
 		const liveWindows = ArdiaApp.app().windows;
 		const [windowIds, profileIds, tabIds] = [
@@ -610,7 +625,7 @@ const ArdiaApp = {
 			});
 		});
 		const profiles = ArdiaFiles.profileNames();
-		return ArdiaFiles.sessionTabs().map((tab) => {
+		openTabData = ArdiaFiles.sessionTabs().map((tab) => {
 			const current = live.get(tab.tabId);
 			const windowId = current ? current.windowId : tab.windowId;
 			return Object.assign({}, tab, current || {}, {
@@ -619,6 +634,7 @@ const ArdiaApp = {
 				windowLabel: labels.get(windowId),
 			});
 		});
+		return openTabData;
 	},
 
 	focus({ win, tabId, url, profileId, sleeping, hidden }) {
@@ -662,9 +678,7 @@ end tell`);
 	},
 
 	runAppleScript(source) {
-		const shell = Application.currentApplication();
-		shell.includeStandardAdditions = true;
-		shell.doShellScript(`osascript -e ${Text.shellQuote(source)}`);
+		standardShell().doShellScript(`osascript -e ${Text.shellQuote(source)}`);
 	},
 
 	openInIncognito(move) {
@@ -714,9 +728,7 @@ end tell`);
 				attempt(() => win.activeProfile.focus());
 			}
 		}
-		const shell = Application.currentApplication();
-		shell.includeStandardAdditions = true;
-		shell.doShellScript(
+		standardShell().doShellScript(
 			`open -a ${Text.shellQuote(BROWSER)} ${Text.shellQuote(url)}`,
 		);
 	},
@@ -971,13 +983,7 @@ const ArdiaFiles = {
 				);
 			}
 			return node.url
-				? [
-						{
-							title: title || Text.bareUrl(node.url),
-							url: node.url,
-							path: currentPath.filter(Boolean),
-						},
-					]
+				? [bookmarkRow(node, currentPath)]
 				: [];
 		};
 		return flatMap(roots, (root) => visit(root, path, 0));
@@ -991,13 +997,7 @@ const ArdiaFiles = {
 				return ArdiaFiles.flatten(node.children, [...path, title]);
 			}
 			return (kind === 'url' || (kind === undefined && node.url)) && node.url
-				? [
-						{
-							title: title || Text.bareUrl(node.url),
-							url: node.url,
-							path: path.filter(Boolean),
-						},
-					]
+				? [bookmarkRow(node, path)]
 				: [];
 		}),
 };
@@ -1013,9 +1013,7 @@ const Alfred = {
 
 	notify: (title, message) =>
 		attempt(() => {
-			const application = Application.currentApplication();
-			application.includeStandardAdditions = true;
-			application.displayNotification(message, { withTitle: title });
+			standardShell().displayNotification(message, { withTitle: title });
 		}, null),
 
 	notRunning: () => ({
