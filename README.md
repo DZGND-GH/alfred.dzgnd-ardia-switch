@@ -3,7 +3,7 @@
 [![version](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDZGND-GH%2Falfred.dzgnd-ardia-switch%2Fmain%2FVERSION&label=version)](VERSION)
 [![CI](https://github.com/DZGND-GH/alfred.dzgnd-ardia-switch/actions/workflows/ci.yml/badge.svg)](https://github.com/DZGND-GH/alfred.dzgnd-ardia-switch/actions/workflows/ci.yml)
 
-**Version:** 1.4.1
+**Version:** 1.4.2
 
 Alfred workflow to search and switch between the tabs, pinned tabs, bookmarks and profiles of the Ardia browser — without leaving the keyboard.
 

@@ -14,7 +14,7 @@
 ObjC.import('Foundation');
 ObjC.import('AppKit');
 
-const VERSION = '1.4.1';
+const VERSION = '1.4.2';
 const BROWSER = 'Ardia';
 const BUNDLE_ID = 'com.ardia.browser';
 const DATA_DIR = `${$.NSHomeDirectory().js}/Library/Application Support/${BUNDLE_ID}`;
