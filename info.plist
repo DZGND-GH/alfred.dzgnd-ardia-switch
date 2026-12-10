@@ -76,7 +76,7 @@
           <key>destinationuid</key>
           <string>D1A00002-0000-4000-8000-000000000020</string>
           <key>modifiers</key>
-          <integer>262144</integer>
+          <integer>1179648</integer>
           <key>modifiersubtext</key>
           <string>Copy URL to clipboard</string>
           <key>vitoclose</key>
@@ -99,7 +99,7 @@
           <key>destinationuid</key>
           <string>D1A00002-0000-4000-8000-000000000020</string>
           <key>modifiers</key>
-          <integer>262144</integer>
+          <integer>1179648</integer>
           <key>modifiersubtext</key>
           <string>Copy URL to clipboard</string>
           <key>vitoclose</key>
@@ -122,7 +122,7 @@
           <key>destinationuid</key>
           <string>D1A00002-0000-4000-8000-000000000020</string>
           <key>modifiers</key>
-          <integer>262144</integer>
+          <integer>1179648</integer>
           <key>modifiersubtext</key>
           <string>Copy URL to clipboard</string>
           <key>vitoclose</key>
@@ -181,6 +181,32 @@
           <false></false>
         </dict>
       </array>
+      <key>B278B9A1-0EB4-4B5C-9676-14F8075A3A1C</key>
+      <array>
+        <dict>
+          <key>destinationuid</key>
+          <string>F98DFB7A-93A8-4B6B-8C94-13AB0C6397FC</string>
+          <key>modifiers</key>
+          <integer>0</integer>
+          <key>modifiersubtext</key>
+          <string></string>
+          <key>vitoclose</key>
+          <false></false>
+        </dict>
+      </array>
+      <key>25E3FBCB-71DE-4580-8C84-2D8469A8972A</key>
+      <array>
+        <dict>
+          <key>destinationuid</key>
+          <string>996B8D17-0A41-4D09-8380-258538A0243B</string>
+          <key>modifiers</key>
+          <integer>0</integer>
+          <key>modifiersubtext</key>
+          <string></string>
+          <key>vitoclose</key>
+          <false></false>
+        </dict>
+      </array>
     </dict>
     <key>createdby</key>
     <string>DZGИD</string>
@@ -204,7 +230,7 @@
           <key>focusedappvariablename</key>
           <string></string>
           <key>hotkey</key>
-          <integer>43</integer>
+          <integer>41</integer>
           <key>hotmod</key>
           <integer>1572864</integer>
           <key>hotstring</key>
@@ -659,46 +685,163 @@
         <key>version</key>
         <integer>2</integer>
       </dict>
+      <dict>
+        <key>config</key>
+        <dict>
+          <key>action</key>
+          <integer>0</integer>
+          <key>argument</key>
+          <integer>0</integer>
+          <key>focusedappvariable</key>
+          <false></false>
+          <key>focusedappvariablename</key>
+          <string></string>
+          <key>hotkey</key>
+          <integer>45</integer>
+          <key>hotmod</key>
+          <integer>1572864</integer>
+          <key>hotstring</key>
+          <string>N</string>
+          <key>leftcursor</key>
+          <false></false>
+          <key>modsmode</key>
+          <integer>0</integer>
+          <key>relatedApps</key>
+          <array>
+            <string>com.ardia.browser</string>
+          </array>
+          <key>relatedAppsMode</key>
+          <integer>1</integer>
+        </dict>
+        <key>type</key>
+        <string>alfred.workflow.trigger.hotkey</string>
+        <key>uid</key>
+        <string>B278B9A1-0EB4-4B5C-9676-14F8075A3A1C</string>
+        <key>version</key>
+        <integer>2</integer>
+      </dict>
+      <dict>
+        <key>config</key>
+        <dict>
+          <key>concurrently</key>
+          <false></false>
+          <key>escaping</key>
+          <integer>0</integer>
+          <key>script</key>
+          <string>/usr/bin/osascript -l JavaScript ./runtime/dzgnd-ardia.js run '{"type":"privateCopy"}'</string>
+          <key>scriptargtype</key>
+          <integer>1</integer>
+          <key>scriptfile</key>
+          <string></string>
+          <key>type</key>
+          <integer>0</integer>
+        </dict>
+        <key>type</key>
+        <string>alfred.workflow.action.script</string>
+        <key>uid</key>
+        <string>F98DFB7A-93A8-4B6B-8C94-13AB0C6397FC</string>
+        <key>version</key>
+        <integer>2</integer>
+      </dict>
+      <dict>
+        <key>config</key>
+        <dict>
+          <key>action</key>
+          <integer>0</integer>
+          <key>argument</key>
+          <integer>0</integer>
+          <key>focusedappvariable</key>
+          <false></false>
+          <key>focusedappvariablename</key>
+          <string></string>
+          <key>hotkey</key>
+          <integer>45</integer>
+          <key>hotmod</key>
+          <integer>1835008</integer>
+          <key>hotstring</key>
+          <string>N</string>
+          <key>leftcursor</key>
+          <false></false>
+          <key>modsmode</key>
+          <integer>0</integer>
+          <key>relatedApps</key>
+          <array>
+            <string>com.ardia.browser</string>
+          </array>
+          <key>relatedAppsMode</key>
+          <integer>1</integer>
+        </dict>
+        <key>type</key>
+        <string>alfred.workflow.trigger.hotkey</string>
+        <key>uid</key>
+        <string>25E3FBCB-71DE-4580-8C84-2D8469A8972A</string>
+        <key>version</key>
+        <integer>2</integer>
+      </dict>
+      <dict>
+        <key>config</key>
+        <dict>
+          <key>concurrently</key>
+          <false></false>
+          <key>escaping</key>
+          <integer>0</integer>
+          <key>script</key>
+          <string>/usr/bin/osascript -l JavaScript ./runtime/dzgnd-ardia.js run '{"type":"privateMove"}'</string>
+          <key>scriptargtype</key>
+          <integer>1</integer>
+          <key>scriptfile</key>
+          <string></string>
+          <key>type</key>
+          <integer>0</integer>
+        </dict>
+        <key>type</key>
+        <string>alfred.workflow.action.script</string>
+        <key>uid</key>
+        <string>996B8D17-0A41-4D09-8380-258538A0243B</string>
+        <key>version</key>
+        <integer>2</integer>
+      </dict>
     </array>
     <key>readme</key>
     <string># Ardia Switch
 
-Inspired by:
-- QIanGua’s [Arc Tabs and Spaces](https://github.com/QIanGua/Alfred-Workflow-for-Arc)
-- Epilande’s [Alfred Browser Tabs](https://github.com/epilande/alfred-browser-tabs)
-
 ## Usage
 
-Search Ardia tabs, pinned tabs, bookmarks, and profiles via the `tabs`, `pins`,
-`bms`, and `spaces` keywords.
+Search tabs, pinned tabs, bookmarks, and profiles with `tabs`, `pins`, `bms`, and `spaces`.
 
-* &lt;kbd&gt;↩&lt;/kbd&gt; Open or focus the selected tab, bookmark, pinned tab, or profile.
-* &lt;kbd&gt;⌃&lt;/kbd&gt;&lt;kbd&gt;↩&lt;/kbd&gt; Copy the selected tab or bookmark URL.
+- &lt;kbd&gt;↩&lt;/kbd&gt; Open or focus the selected item.
+- &lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;⇧&lt;/kbd&gt;&lt;kbd&gt;↩&lt;/kbd&gt; Copy the selected tab or bookmark URL.
 
-## Hotkeys
+## Suggested hotkeys
 
-Configure the Hotkeys to access Ardia Switch without typing a keyword.
+When importing a new workflow, Alfred may clear hotkey assignments. Assign these in the workflow configuration after import. Set Related Apps to Ardia for the two Incognito hotkeys; Alfred indicates shared hotkeys but does not disable them automatically, so resolve conflicts manually.
 
-* Press &lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;⌥&lt;/kbd&gt;&lt;kbd&gt;⇥&lt;/kbd&gt; to search open Ardia tabs.
-* Press &lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;⌥&lt;/kbd&gt;&lt;kbd&gt;;&lt;/kbd&gt; to switch directly to a named Ardia profile.
+- &lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;⌥&lt;/kbd&gt;&lt;kbd&gt;⇥&lt;/kbd&gt; Search tabs.
+- &lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;⌥&lt;/kbd&gt;&lt;kbd&gt;;&lt;/kbd&gt; Search profiles.
+- &lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;⌥&lt;/kbd&gt;&lt;kbd&gt;N&lt;/kbd&gt; Copy the active tab URL into a new Incognito window.
+- &lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;⌥&lt;/kbd&gt;&lt;kbd&gt;⌃&lt;/kbd&gt;&lt;kbd&gt;N&lt;/kbd&gt; Reopen the active tab URL in Incognito, then close the original tab.
+
+The Incognito actions only reopen the URL; they do not copy cookies or live page state. They do nothing if the active tab is already Incognito. Only HTTP, HTTPS, and file URLs are supported.
 
 ## Maintenance
 
-The entire workflow is powered by a single script: `dzgnd-ardia.js`.
-
-* Run `ardia doctor` to diagnose the Ardia connection and the workflow state.
-* Run `ardia flush` to clear the tabs, pinned tabs, and window-label caches.</string>
+- Run `ardia doctor` to diagnose the Ardia connection and workflow state.
+- Run `ardia flush` to clear the tabs, pinned tabs, and window-label caches.</string>
     <key>uidata</key>
     <dict>
       <key>0EDF88A5-7296-456C-83F3-5E3EED4368FE</key>
       <dict>
+        <key>colorindex</key>
+        <integer>11</integer>
         <key>xpos</key>
-        <integer>770</integer>
+        <integer>690</integer>
         <key>ypos</key>
         <integer>715</integer>
       </dict>
       <key>20E3B34D-6C39-477A-A8D9-26AB68E1E5BC</key>
       <dict>
+        <key>colorindex</key>
+        <integer>4</integer>
         <key>xpos</key>
         <integer>35</integer>
         <key>ypos</key>
@@ -706,6 +849,8 @@ The entire workflow is powered by a single script: `dzgnd-ardia.js`.
       </dict>
       <key>384538B2-4CAC-45E1-BB11-BD53EE8C9A19</key>
       <dict>
+        <key>colorindex</key>
+        <integer>4</integer>
         <key>xpos</key>
         <integer>35</integer>
         <key>ypos</key>
@@ -713,6 +858,8 @@ The entire workflow is powered by a single script: `dzgnd-ardia.js`.
       </dict>
       <key>4D2F7E49-39A3-41ED-85ED-9E6DA7E77916</key>
       <dict>
+        <key>colorindex</key>
+        <integer>4</integer>
         <key>xpos</key>
         <integer>35</integer>
         <key>ypos</key>
@@ -720,15 +867,19 @@ The entire workflow is powered by a single script: `dzgnd-ardia.js`.
       </dict>
       <key>B1C3D929-EE79-48A5-81FB-D6B22707209F</key>
       <dict>
+        <key>colorindex</key>
+        <integer>9</integer>
         <key>note</key>
         <string>Diagnose workflow</string>
         <key>xpos</key>
-        <integer>565</integer>
+        <integer>485</integer>
         <key>ypos</key>
         <integer>715</integer>
       </dict>
       <key>B2C358F3-5D30-4049-AD7F-28168969AD67</key>
       <dict>
+        <key>colorindex</key>
+        <integer>11</integer>
         <key>xpos</key>
         <integer>240</integer>
         <key>ypos</key>
@@ -736,6 +887,10 @@ The entire workflow is powered by a single script: `dzgnd-ardia.js`.
       </dict>
       <key>D1A00002-0000-4000-8000-000000000001</key>
       <dict>
+        <key>colorindex</key>
+        <integer>4</integer>
+        <key>note</key>
+        <string>Switch tabs</string>
         <key>xpos</key>
         <integer>240</integer>
         <key>ypos</key>
@@ -743,6 +898,10 @@ The entire workflow is powered by a single script: `dzgnd-ardia.js`.
       </dict>
       <key>D1A00002-0000-4000-8000-000000000002</key>
       <dict>
+        <key>colorindex</key>
+        <integer>4</integer>
+        <key>note</key>
+        <string>Switch pinned tabs</string>
         <key>xpos</key>
         <integer>240</integer>
         <key>ypos</key>
@@ -750,6 +909,10 @@ The entire workflow is powered by a single script: `dzgnd-ardia.js`.
       </dict>
       <key>D1A00002-0000-4000-8000-000000000003</key>
       <dict>
+        <key>colorindex</key>
+        <integer>4</integer>
+        <key>note</key>
+        <string>Open bookmark</string>
         <key>xpos</key>
         <integer>240</integer>
         <key>ypos</key>
@@ -757,6 +920,10 @@ The entire workflow is powered by a single script: `dzgnd-ardia.js`.
       </dict>
       <key>D1A00002-0000-4000-8000-000000000004</key>
       <dict>
+        <key>colorindex</key>
+        <integer>4</integer>
+        <key>note</key>
+        <string>Switch spaces</string>
         <key>xpos</key>
         <integer>240</integer>
         <key>ypos</key>
@@ -764,27 +931,35 @@ The entire workflow is powered by a single script: `dzgnd-ardia.js`.
       </dict>
       <key>D1A00002-0000-4000-8000-000000000010</key>
       <dict>
+        <key>colorindex</key>
+        <integer>11</integer>
         <key>xpos</key>
-        <integer>565</integer>
+        <integer>490</integer>
         <key>ypos</key>
         <integer>215</integer>
       </dict>
       <key>D1A00002-0000-4000-8000-000000000020</key>
       <dict>
+        <key>colorindex</key>
+        <integer>11</integer>
         <key>xpos</key>
-        <integer>565</integer>
+        <integer>490</integer>
         <key>ypos</key>
         <integer>365</integer>
       </dict>
       <key>D1A00002-0000-4000-8000-000000000021</key>
       <dict>
+        <key>colorindex</key>
+        <integer>11</integer>
         <key>xpos</key>
-        <integer>765</integer>
+        <integer>690</integer>
         <key>ypos</key>
         <integer>365</integer>
       </dict>
       <key>D6E27B91-4D20-4597-A7A6-AADDD545EF39</key>
       <dict>
+        <key>colorindex</key>
+        <integer>4</integer>
         <key>xpos</key>
         <integer>35</integer>
         <key>ypos</key>
@@ -792,6 +967,8 @@ The entire workflow is powered by a single script: `dzgnd-ardia.js`.
       </dict>
       <key>F22BB175-9C87-4BF9-848A-B36ECE916047</key>
       <dict>
+        <key>colorindex</key>
+        <integer>9</integer>
         <key>note</key>
         <string>Flush cache</string>
         <key>xpos</key>
@@ -799,13 +976,53 @@ The entire workflow is powered by a single script: `dzgnd-ardia.js`.
         <key>ypos</key>
         <integer>715</integer>
       </dict>
+      <key>B278B9A1-0EB4-4B5C-9676-14F8075A3A1C</key>
+      <dict>
+        <key>colorindex</key>
+        <integer>4</integer>
+        <key>note</key>
+        <string>Copy to Incognito</string>
+        <key>xpos</key>
+        <integer>910</integer>
+        <key>ypos</key>
+        <integer>70</integer>
+      </dict>
+      <key>F98DFB7A-93A8-4B6B-8C94-13AB0C6397FC</key>
+      <dict>
+        <key>colorindex</key>
+        <integer>11</integer>
+        <key>xpos</key>
+        <integer>1115</integer>
+        <key>ypos</key>
+        <integer>70</integer>
+      </dict>
+      <key>25E3FBCB-71DE-4580-8C84-2D8469A8972A</key>
+      <dict>
+        <key>colorindex</key>
+        <integer>4</integer>
+        <key>note</key>
+        <string>Move to Incognito</string>
+        <key>xpos</key>
+        <integer>910</integer>
+        <key>ypos</key>
+        <integer>215</integer>
+      </dict>
+      <key>996B8D17-0A41-4D09-8380-258538A0243B</key>
+      <dict>
+        <key>colorindex</key>
+        <integer>11</integer>
+        <key>xpos</key>
+        <integer>1115</integer>
+        <key>ypos</key>
+        <integer>215</integer>
+      </dict>
     </dict>
     <key>userconfigurationconfig</key>
     <array></array>
     <key>variablesdontexport</key>
     <array></array>
     <key>version</key>
-    <string>1.3.0</string>
+    <string>1.4.0</string>
     <key>webaddress</key>
     <string>https://dzgnd.studio</string>
   </dict>
