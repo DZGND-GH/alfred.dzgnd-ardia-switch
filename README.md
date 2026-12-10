@@ -9,18 +9,18 @@ Alfred workflow to search and switch between the tabs, pinned tabs, bookmarks an
 
 ## 1. PREREQUISITES
 
-| Tool       | Version       | Notes                                         |
-| ---------- | ------------- | --------------------------------------------- |
-| macOS      | —             | AppleScript / JXA (`osascript -l JavaScript`) |
-| [Alfred](https://www.alfredapp.com/) | 5 + Powerpack | Workflow keywords, hotkeys and script filters |
-| [Ardia](https://ardia.dev/) | — | Target browser (`com.ardia.browser`) |
-| [Bun](https://bun.sh/) or [npm](https://www.npmjs.com/) | any recent | Development only (fast-alfred) |
+| Tool                                                    | Version       | Notes                                         |
+| ------------------------------------------------------- | ------------- | --------------------------------------------- |
+| macOS                                                   | —             | AppleScript / JXA (`osascript -l JavaScript`) |
+| [Alfred](https://www.alfredapp.com/)                    | 5 + Powerpack | Workflow keywords, hotkeys and script filters |
+| [Ardia](https://ardia.dev/)                             | —             | Target browser (`com.ardia.browser`)          |
+| [Bun](https://bun.sh/) or [npm](https://www.npmjs.com/) | any recent    | Development only (fast-alfred)                |
 
 Optional: granting **Accessibility** permission to Alfred/Terminal improves window labelling (on-screen order). Without it, the workflow falls back to Ardia's own window order — nothing else breaks.
 
 ## 2. INSTALLATION
 
-This is an Alfred workflow, not a library: there is nothing to `composer require`.
+This is an Alfred workflow, not a library: there is nothing to `bun install` or `npm install`.
 
 1. Download `workflow/dzgnd-ardia-switch.alfredworkflow` from the repository (or build it, see §5).
 2. Double-click the file: Alfred imports it.
@@ -28,28 +28,44 @@ This is an Alfred workflow, not a library: there is nothing to `composer require
 
 ## 3. CONFIGURATION
 
-No configuration is required. Optional notes:
+### 3.1 Keywords and Hotkeys (Green)
 
-- In each Script Filter, **"Alfred filters results" must stay unchecked** — the workflow filters its own results (accent-insensitive, multi-word).
-- Default hotkeys (configurable in Alfred): <kbd>⌘</kbd><kbd>⌥</kbd><kbd>⇥</kbd> opens the tabs search, <kbd>⌘</kbd><kbd>⌥</kbd><kbd>;</kbd> opens the profiles (`spaces`) search.
-- Tabs, pins and window labels are cached for 10 seconds in Alfred's cache folder (or a temp folder outside Alfred). Use `ardia flush` to clear.
+Keyword workflows need no configuration. For optional hotkeys, use the suggested bindings below:
+
+- Suggested hotkeys:
+  - working everywhere:
+    - <kbd>⌘</kbd><kbd>⌥</kbd><kbd>⇥</kbd> opens tab search;
+    - <kbd>⌘</kbd><kbd>⌥</kbd><kbd>;</kbd> opens profile search;
+  - scoped in Ardia (via related app):
+    - <kbd>⌘</kbd><kbd>⌥</kbd><kbd>N</kbd> copies the active tab URL into a new Ardia Incognito window;
+    - <kbd>⌘</kbd><kbd>⌥</kbd><kbd>⌃</kbd><kbd>N</kbd> reopens the URL in Incognito and then closes the original tab.
+- Result modifier: <kbd>⌘</kbd><kbd>⇧</kbd><kbd>↩</kbd> copies the URL for tabs, pinned tabs, and bookmarks.
+- When importing a new workflow, Alfred may clear hotkey assignments; assign the suggested combinations in the workflow configuration after import.
+- Alfred indicates shared hotkeys but does not automatically disable one; resolve conflicts manually.
+- Purple commands are available for developers.
+
+### 3.2 Script (Pink)
+
+This workflow need no script configuration, except if you know what you are doing. In each Script Filter, **"Alfred filters results" must stay unchecked** — the workflow filters its own results (accent-insensitive, multi-word).
 
 ## 4. USAGE / COMMANDS
 
-| Keyword        | Description                                                   | ⏎ Action                                          | ⌃⏎       |
-| -------------- | ------------------------------------------------------------- | ------------------------------------------------- | -------- |
-| `tabs`         | Open tabs across all Ardia windows (sleeping/hidden included) | Focus the tab (switches profile/window if needed) | Copy URL |
-| `pins`         | Pinned tabs, grouped by window/profile, in sidebar order      | Focus the pinned tab                              | Copy URL |
-| `bms`          | All bookmarks, with their folder path                         | Open the bookmark                                 | Copy URL |
-| `spaces`       | Switch the current/front window to another Ardia profile      | Focus the profile (creates a window if needed)    | —        |
-| `ardia doctor` | Print a plain-text diagnostic (run in Terminal)               | —                                                 | —        |
-| `ardia flush`  | Clear the `tabs` / `pins` / `window-labels` caches            | —                                                 | —        |
+| Keyword        | Description                                                   | <kbd>↩</kbd> Action                                   | <kbd>⌘</kbd><kbd>⇧</kbd><kbd>↩</kbd> |
+| -------------- | ------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------ |
+| `tabs`         | Open tabs across all Ardia windows (sleeping/hidden included) | Focus the tab (switches profile/window if needed) | Copy URL                 |
+| `pins`         | Pinned tabs, grouped by window/profile, in sidebar order      | Focus the pinned tab                              | Copy URL                 |
+| `bms`          | All bookmarks, with their folder path                         | Open the bookmark                                 | Copy URL                 |
+| `spaces`       | Switch the current/front window to another Ardia profile      | Focus the profile (creates a window if needed)    | —                        |
+| `ardia doctor` | Print a plain-text diagnostic (run in Terminal)               | —                                                 | —                        |
+| `ardia flush`  | Clear the `tabs` / `pins` / `window-labels` caches            | —                                                 | —                        |
 
 Notes:
 
 - Entering `tabs` with an empty query reloads the list; while typing, the cached list is reused (10 s TTL).
 - If Ardia is not running, the first row offers to launch it.
-- `spaces` keeps its historical name for workflow compatibility; it switches **profiles**, not macOS Spaces.
+- `spaces` keeps its historical name for workflow compatibility; it switches **Ardia profiles**, not MacOS Spaces.
+- <kbd>⌘</kbd><kbd>⌥</kbd><kbd>N</kbd> opens the active tab URL in a new Incognito window and leaves the original open. <kbd>⌘</kbd><kbd>⌥</kbd><kbd>⌃</kbd><kbd>N</kbd> opens the URL in Incognito and closes the original tab after the new window is created. Both are no-ops when the active window is already Incognito; only HTTP, HTTPS, and file URLs are supported. The page's live state, cookies, and unsent form data are not copied.
+- Tabs, pins and window labels are cached for 10 seconds in Alfred's cache folder (or a temp folder outside Alfred). Use `ardia flush` to clear.
 - `ardia doctor` reports: Ardia running state, per-window active profile, on-screen window order (needs Accessibility), pinned tabs, and the bookmark count.
 
 ![Ardia Switch workflow in Alfred](dzgnd-ardia-switch.avif)
@@ -124,13 +140,13 @@ osascript -l JavaScript src/dzgnd-ardia.js tabs ""  # prints Alfred JSON
 
 Two GitHub Actions workflows (Bun-based, no npm):
 
-* **`.github/workflows/ci.yml`** — on every push to `main` and every pull request: installs with `bun install --frozen-lockfile`, runs `bun run pack`, and uploads `workflow/dzgnd-ardia-switch.alfredworkflow` as a build artifact (14 days retention).
-* **`.github/workflows/release.yml`** — on every tag matching `v*`: checks that the tag matches `package.json`, `info.plist` **and** `VERSION` (fails otherwise), packs the workflow, and creates a GitHub Release with `workflow/dzgnd-ardia-switch.alfredworkflow` attached (via `gh` and the built-in `GITHUB_TOKEN` — no extra secret to configure).
+- **`.github/workflows/ci.yml`** — on every push to `main` and every pull request: installs with `bun install --frozen-lockfile`, runs `bun run pack`, and uploads `workflow/dzgnd-ardia-switch.alfredworkflow` as a build artifact (14 days retention).
+- **`.github/workflows/release.yml`** — on every tag matching `v*`: checks that the tag matches `package.json`, `info.plist` **and** `VERSION` (fails otherwise), packs the workflow, and creates a GitHub Release with `workflow/dzgnd-ardia-switch.alfredworkflow` attached (via `gh` and the built-in `GITHUB_TOKEN` — no extra secret to configure).
 
 Release process:
 
 ```bash
-# 1. Bump the version in the four places listed above, commit
+# After the release commit is on main and CI passes:
 git tag v1.3.1
 git push origin main --tags
 # 2. The release workflow builds and attaches the .alfredworkflow to the GitHub Release
