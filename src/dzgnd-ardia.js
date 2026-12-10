@@ -1045,7 +1045,7 @@ const Alfred = {
 		quicklookurl: url,
 		text: { copy: url, largetype: title },
 		mods: {
-			ctrl: { arg: url, subtitle: 'Copy URL to clipboard' },
+			'cmd+shift': { arg: url, subtitle: 'Copy URL to clipboard' },
 		},
 	}),
 
