@@ -1023,7 +1023,7 @@ The Incognito actions only reopen the URL; they do not copy cookies or live page
     <key>variablesdontexport</key>
     <array></array>
     <key>version</key>
-    <string>1.4.2</string>
+    <string>1.4.3</string>
     <key>webaddress</key>
     <string>https://dzgnd.studio</string>
   </dict>
