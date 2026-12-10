@@ -70,7 +70,7 @@ info.plist                  Alfred workflow definition (keywords, hotkeys, conne
 icon.png                    workflow icon (512×512, optimized — see below)
 .fast-alfred.config.cjs     fast-alfred bundler options (treeShaking off — see below)
 .github/workflows/          CI (build on push/PR) and release (on tag `v*`)
-build/                      temporary staging (created and deleted by every pack)
+runtime/                    temporary pack staging (created and deleted by every pack); also the shipped runtime directory inside the .alfredworkflow
 workflow/                   final artifact: dzgnd-ardia-switch.alfredworkflow (committed)
 ```
 
@@ -88,14 +88,14 @@ bun install   # or: npm install
 bun run pack   # fast-alfred pack --target-version $(node -p "require('./package.json').version") --no-package-json
 ```
 
-The target version is read from `package.json` — bump it there (and in the three other places listed below), never in the script.
+The target version is read from `package.json` — bump it there and in the three other version markers below, and keep the visible version label in this README in sync.
 
 What `pack` does, in order:
 
-1. `buildWorkflow()` — bundles `src/dzgnd-ardia.js` with esbuild into `build/dzgnd-ardia.js` (`treeShaking` is disabled in `.fast-alfred.config.cjs`: the source exports nothing, so tree-shaking would strip the whole script), then copies fast-alfred's runtime assets into `build/assets/`.
+1. `buildWorkflow()` — bundles `src/dzgnd-ardia.js` with esbuild into `runtime/dzgnd-ardia.js` (`treeShaking` is disabled in `.fast-alfred.config.cjs`: the source exports nothing, so tree-shaking would strip the whole script), then copies fast-alfred's runtime assets into `runtime/assets/`.
 2. `updateWorkflowVersion()` — bumps `version` in `info.plist` (at the project root, where fast-alfred expects it).
-3. `packWorkflow()` — zips `info.plist`, `icon.png`, `README.md`, `package.json` and `build/**` into `build/dzgnd-ardia-switch.alfredworkflow` (the archive name comes from `package.json`'s `name`).
-4. The npm script then moves the archive to `workflow/` and deletes the `build/` staging directory.
+3. `packWorkflow()` — zips `info.plist`, `icon.png`, `README.md`, `package.json` and `runtime/**` into `runtime/dzgnd-ardia-switch.alfredworkflow` (the archive name comes from `package.json`'s `name`).
+4. The npm script then moves the archive to `workflow/` and deletes the `runtime/` staging directory. Inside the `.alfredworkflow`, `runtime/` is the shipped runtime directory (`runtime/dzgnd-ardia.js` and `runtime/assets/*`); the staging directory at the repository root is removed by the npm script after the archive is moved to `workflow/`.
 
 The workflow name shown in Alfred comes from `info.plist` (`Ardia Switch`), not from `package.json` — the package name only drives the archive filename.
 

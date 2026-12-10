@@ -13,6 +13,7 @@
 /docs                 export-ignore
 /tests                export-ignore
 /build                export-ignore
+/runtime              export-ignore
 .gitignore            export-ignore
 .gitattributes        export-ignore
 .github               export-ignore

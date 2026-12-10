@@ -7,7 +7,7 @@
 	"author": "DZGND.studio",
 	"scripts": {
 		"icon": "sharp -i icon.png -o icon.tmp.png resize 512 512 --compressionLevel 9 --adaptiveFiltering --effort 10 && mv icon.tmp.png icon.png",
-		"pack": "fast-alfred pack --target-version $(node -p \"require('./package.json').version\") --no-package-json && mkdir -p workflow && mv -f build/*.alfredworkflow workflow/ && rm -rf build"
+		"pack": "fast-alfred pack --target-version $(node -p \"require('./package.json').version\") --no-package-json && mkdir -p workflow && mv -f runtime/*.alfredworkflow workflow/ && rm -rf runtime"
 	},
 	"devDependencies": {
 		"fast-alfred": "^2.10.0",

@@ -251,7 +251,7 @@
           <key>runningsubtext</key>
           <string>Loading profiles…</string>
           <key>script</key>
-          <string>/usr/bin/osascript -l JavaScript ./build/dzgnd-ardia.js spaces "$1"</string>
+          <string>/usr/bin/osascript -l JavaScript ./runtime/dzgnd-ardia.js spaces "$1"</string>
           <key>scriptargtype</key>
           <integer>1</integer>
           <key>scriptfile</key>
@@ -300,7 +300,7 @@
           <key>runningsubtext</key>
           <string>Loading tabs…</string>
           <key>script</key>
-          <string>/usr/bin/osascript -l JavaScript ./build/dzgnd-ardia.js tabs "$1"</string>
+          <string>/usr/bin/osascript -l JavaScript ./runtime/dzgnd-ardia.js tabs "$1"</string>
           <key>scriptargtype</key>
           <integer>1</integer>
           <key>scriptfile</key>
@@ -329,7 +329,7 @@
           <key>escaping</key>
           <integer>0</integer>
           <key>script</key>
-          <string>/usr/bin/osascript -l JavaScript ./build/dzgnd-ardia.js run "$1"</string>
+          <string>/usr/bin/osascript -l JavaScript ./runtime/dzgnd-ardia.js run "$1"</string>
           <key>scriptargtype</key>
           <integer>1</integer>
           <key>scriptfile</key>
@@ -472,7 +472,7 @@
           <key>runningsubtext</key>
           <string>Loading pinned tabs…</string>
           <key>script</key>
-          <string>/usr/bin/osascript -l JavaScript ./build/dzgnd-ardia.js pins "$1"</string>
+          <string>/usr/bin/osascript -l JavaScript ./runtime/dzgnd-ardia.js pins "$1"</string>
           <key>scriptargtype</key>
           <integer>1</integer>
           <key>scriptfile</key>
@@ -550,7 +550,7 @@
           <key>runningsubtext</key>
           <string>Loading bookmarks…</string>
           <key>script</key>
-          <string>/usr/bin/osascript -l JavaScript ./build/dzgnd-ardia.js bms "$1"</string>
+          <string>/usr/bin/osascript -l JavaScript ./runtime/dzgnd-ardia.js bms "$1"</string>
           <key>scriptargtype</key>
           <integer>1</integer>
           <key>scriptfile</key>
@@ -579,7 +579,7 @@
           <key>escaping</key>
           <integer>0</integer>
           <key>script</key>
-          <string>/usr/bin/osascript -l JavaScript ./build/dzgnd-ardia.js flush</string>
+          <string>/usr/bin/osascript -l JavaScript ./runtime/dzgnd-ardia.js flush</string>
           <key>scriptargtype</key>
           <integer>1</integer>
           <key>scriptfile</key>
@@ -644,7 +644,7 @@
           <key>escaping</key>
           <integer>0</integer>
           <key>script</key>
-          <string>/usr/bin/osascript -l JavaScript ./build/dzgnd-ardia.js doctor</string>
+          <string>/usr/bin/osascript -l JavaScript ./runtime/dzgnd-ardia.js doctor</string>
           <key>scriptargtype</key>
           <integer>1</integer>
           <key>scriptfile</key>
