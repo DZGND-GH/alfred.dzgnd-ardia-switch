@@ -73,10 +73,11 @@ Notes:
 - A leading `○` (hollow circle) before a tab title marks the tab as sleeping/inactive (source: `tab.sleeping ? '○ ' : ''`).
 - `spaces` keeps its historical name for workflow compatibility; it switches **Ardia profiles**, not macOS Spaces.
 - Incognito windows and their tabs are never listed: `tabs`, `pins` and `spaces` cover profile windows only.
+- `pins` lists sidebar pinned tabs only; Top Apps tiles are not included.
 - `bms` opens a bookmark through Ardia (`open -a`), so Ardia decides the destination — the front window, or its compact window (e.g. “Little Ardia”), depending on its settings.
 - <kbd>⌘</kbd><kbd>⌥</kbd><kbd>N</kbd> opens the active tab URL in a new Incognito window and leaves the original open. <kbd>⌘</kbd><kbd>⌥</kbd><kbd>⌃</kbd><kbd>N</kbd> opens the URL in Incognito and closes the original tab after the new window is created. Both are no-ops when the active window is already Incognito; only HTTP, HTTPS, and file URLs are supported. The page's live state, cookies, and unsent form data are not copied.
 - Tabs, pins and window labels are cached for 10 seconds in Alfred's cache folder (or a temp folder outside Alfred). Use `ardia flush` to clear.
-- `ardia doctor` reports: Ardia running state, per-window active profile, on-screen window order (needs Accessibility), pinned tabs, and the bookmark count.
+- `ardia doctor` reports: Ardia running state, per-window active profile, on-screen window order (needs Accessibility), sidebar pinned tabs, top-app tile count, and the bookmark count.
 
 ## 5. CONTRIBUTION / DEVELOPMENT
 
