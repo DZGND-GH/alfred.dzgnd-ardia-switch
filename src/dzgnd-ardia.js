@@ -270,14 +270,16 @@ const Commands = {
 			});
 			const screen = ArdiaApp.screenOrder();
 			const pinned = ArdiaApp.pinnedTabs();
+			const tiles = ArdiaApp.openTabs().filter((tab) => tab.pinAs === 'tile');
 			lines.push(
 				`Distinct tabs: ${ArdiaApp.openTabs().length}`,
 				`Profiles: ${ArdiaApp.profiles().length}`,
 				`On-screen order (macOS): ${screen ? screen.map((name, i) => `${i + 1}. "${name}"`).join('  ') : 'unreadable without Accessibility access → using Ardia order'}`,
-				`Pinned tabs: ${pinned.length}`,
+				`Pinned tabs (sidebar): ${pinned.length}`,
 				...pinned.map(
 					({ order, title, url }) => `  ${order + 1}. ${title} | ${url}`,
 				),
+				`Top-app tiles: ${tiles.length}`,
 			);
 		}
 
@@ -899,7 +901,7 @@ const ArdiaFiles = {
 				const tabId = asString(id);
 				windowIds.add(tabId);
 				const tab = tabsById.get(tabId);
-				if (!tab || !tab.pin) {
+				if (!tab || !tab.pin || tab.pin.as !== 'row') {
 					return;
 				}
 				const profileId = asString(tab.profileId);
@@ -920,7 +922,8 @@ const ArdiaFiles = {
 				space: profiles.get(asString(tab.profileId)) || asString(tab.profileId),
 				windowId: asString(tab.windowId),
 				sleeping: tab.page && tab.page.kind === 'asleep',
-				pinned: Boolean(tab.pin),
+				pinned: Boolean(tab.pin && tab.pin.as === 'row'),
+				pinAs: (tab.pin && tab.pin.as) || '',
 				order: pinOrders.get(asString(tab.id)),
 				profileId: asString(tab.profileId),
 			}));
